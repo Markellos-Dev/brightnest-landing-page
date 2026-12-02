@@ -1,0 +1,122 @@
+/* Variables let us reuse the same colours and spacing throughout the page. */
+:root {
+  --paper: #faf8f2;
+  --ink: #193d32;
+  --muted: #52635b;
+  --green: #245c45;
+  --line: #d7dfd4;
+  --space: clamp(1.25rem, 5vw, 4rem);
+}
+
+/* Include padding and borders in each element's declared width. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.65;
+}
+
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 2px; }
+.skip-link { position: absolute; top: 0.5rem; left: 1rem; padding: 0.75rem; background: #fff; z-index: 1; transform: translateY(-200%); }
+.skip-link:focus { transform: translateY(0); }
+
+/* A visible focus ring helps people navigate using the Tab key. */
+:focus-visible { outline: 3px solid #95601a; outline-offset: 5px; }
+
+header, main, footer {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+.brand span { color: var(--green); }
+nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+nav a { padding-block: 0.5rem; font-size: 0.95rem; }
+
+section { padding-block: var(--space); scroll-margin-top: 1rem; }
+h1, h2, h3 { line-height: 1.15; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+h1 { max-width: 16ch; margin-block: 1rem 1.5rem; font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -0.045em; }
+h2 { max-width: 24ch; margin-block: 0 2rem; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.035em; }
+h3 { margin-top: 0; font-size: 1.2rem; }
+p { max-width: 65ch; color: var(--muted); }
+
+#home {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse at top right, #dce8ce, transparent 65%), #eef1e6;
+}
+.eyebrow { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.13em; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { background: var(--ink); }
+.button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.demo-note { margin-top: 1rem; font-size: 0.85rem; }
+
+/* Grid lays out three equal-width cards when there is enough room. */
+#benefits ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#benefits li { padding: 1.75rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+#benefits li p { margin-bottom: 0; }
+
+#how-it-works { border-block: 1px solid var(--line); }
+ol { padding-left: 1.5rem; }
+ol li { padding: 0.5rem 0 0.5rem 0.75rem; }
+ol li::marker { color: var(--green); font-weight: 800; }
+details { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-bottom: 0; }
+#contact { margin-block: 1rem 3rem; padding: var(--space); border-radius: 1.5rem; background: #e6ecdf; }
+#contact h2 { margin-bottom: 1rem; }
+footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); font-size: 0.85rem; }
+fieldset { margin: 1.5rem 0 0; padding: 0; border: 0; min-width: 0; }
+legend { margin-bottom: 1rem; font-weight: 700; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.full-width { grid-column: 1 / -1; }
+label { font-size: 0.9rem; font-weight: 600; }
+input, select, textarea { width: 100%; min-width: 0; padding: 0.85rem; border: 1px solid #718477; border-radius: 0.5rem; background: #fff; color: var(--ink); font: inherit; }
+input::placeholder, textarea::placeholder { color: #64716b; opacity: 1; }
+textarea { resize: vertical; }
+fieldset:disabled { opacity: 0.6; }
+.form-status { margin-bottom: 0; font-weight: 600; color: var(--ink); }
+.form-status:empty { display: none; }
+
+/* On smaller screens, stack the header and cards vertically. */
+@media (max-width: 700px) {
+  header { align-items: flex-start; flex-direction: column; gap: 0.5rem; }
+  nav { gap: 0.25rem 1rem; }
+  #benefits ul { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
