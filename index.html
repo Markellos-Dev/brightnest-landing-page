@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore a fictional home cleaning service in this independent landing page portfolio project.">
+    <title>BrightNest | Home Cleaning — Portfolio Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="theme-color" content="#245c45">
+    <meta property="og:title" content="BrightNest — Portfolio Demo">
+    <meta property="og:description" content="An independent responsive landing page for a fictional cleaning service.">
+    <meta property="og:type" content="website">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="#home">BrightNest<span aria-hidden="true"> ✳</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#benefits">Why us</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Get a quote</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="home" aria-labelledby="hero-title">
+        <p class="eyebrow">A little help. A brighter home.</p>
+        <h1 id="hero-title">A clean home, without giving up your weekend.</h1>
+        <p>Meet BrightNest, a fictional cleaning service designed to make booking home care feel simple.</p>
+        <a class="button" href="#contact">Request a cleaning quote <span aria-hidden="true">↗</span></a>
+        <p class="demo-note">Portfolio demo — no real services or bookings.</p>
+      </section>
+
+      <section id="benefits" aria-labelledby="benefits-title">
+        <h2 id="benefits-title">Cleaning that fits your life</h2>
+        <ul>
+          <li>
+            <h3>Your schedule comes first</h3>
+            <p>Choose a one-time clean or a regular routine.</p>
+          </li>
+          <li>
+            <h3>A plan for your space</h3>
+            <p>Tell us which rooms need attention and what matters most.</p>
+          </li>
+          <li>
+            <h3>Clear next steps</h3>
+            <p>Review your quote before agreeing to a service.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="how-it-works" aria-labelledby="steps-title">
+        <h2 id="steps-title">From to-do list to done</h2>
+        <ol>
+          <li>Tell us about your home and the cleaning you need.</li>
+          <li>Review a personalised quote and available times.</li>
+          <li>Confirm your visit and enjoy your free time.</li>
+        </ol>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">A few things you might be wondering</h2>
+        <details>
+          <summary>Can I request a one-time clean?</summary>
+          <p>In this example service, you can choose a one-time visit or recurring cleaning.</p>
+        </details>
+        <details>
+          <summary>Does requesting a quote confirm a booking?</summary>
+          <p>No. A real service would confirm the price and availability with you first. This portfolio demo does not accept bookings.</p>
+        </details>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Make room for a brighter week</h2>
+        <p id="form-note">Use made-up details to try this demo. Nothing is sent or stored, and no service is booked.</p>
+        <form id="quote-form" aria-describedby="form-note">
+          <fieldset id="quote-fields" disabled>
+            <legend>Your cleaning request</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name (required)</label>
+                <input id="name" name="name" autocomplete="name" required maxlength="80" placeholder="Alex Morgan">
+              </div>
+              <div class="field">
+                <label for="email">Email (required)</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="alex@example.com">
+              </div>
+              <div class="field">
+                <label for="service">Service (required)</label>
+                <select id="service" name="service" required>
+                  <option value="">Choose a service</option>
+                  <option>One-time clean</option>
+                  <option>Regular cleaning</option>
+                  <option>Deep clean</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bedrooms">Bedrooms (required)</label>
+                <select id="bedrooms" name="bedrooms" required>
+                  <option value="">Choose home size</option>
+                  <option>Studio</option><option>1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms</option><option>4 or more bedrooms</option>
+                </select>
+              </div>
+              <div class="field full-width">
+                <label for="message">Anything else? (optional)</label>
+                <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="For example: focus on the kitchen."></textarea>
+              </div>
+            </div>
+            <button class="button" type="submit">Try demo request ↗</button>
+          </fieldset>
+          <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </form>
+        <noscript><p>Enable JavaScript to try the form. Submission is disabled while JavaScript is off.</p></noscript>
+      </section>
+    </main>
+
+    <footer>
+      <p>BrightNest — a fictional brand for an independent portfolio project.</p>
+    </footer>
+  </body>
+</html>
